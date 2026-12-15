@@ -77,33 +77,20 @@ export const CIRCULATING_SUPPLY_EXCLUDED: AddressMapping = {
   "Treasure | Contributor Allocation (arb1)": [
     "0x4D3aAA252850EE7C82b299CB5778925BBE92f1fC", // Multisig
     "0xfC05C3C2814DFCfD77Bf8F6796dF413D8BE3D346", // Liquifi Escrow Contract"
-    "0x3a3292102de78c48470a2ff5281a99d36629cfcd", // Magna
   ],
   "Treasure | Treasury (eth)": ["0xEc834bD1F492a8Bd5aa71023550C44D4fB14632A"],
   "Treasury Divestment #1 (Nov 2021) (eth)": [
-    "0xa71556db2af85d9d8da00f0eb68d150c53ba030e",
     "0x26788f3a43b07b079383d4972d98938b9f7e3f3d",
-    "0x42e43a48a71ea7c022c5096007d477f88e4d1cda",
     "0x18880842ac3a6bc7b11aa0c9374c4318fad1716c",
-    "0x5ba4e9083358e1662544d8d6acbedf62219a85da",
-    "0x384C329Be356e52C3285564900af5e2E13a2375d",
-    "0xeaede4bfdd57026a073ac79ae43922e198f7751e",
     "0x7595639ad17a248e01eaac2b9a88ce7b4b277715",
     "0xe3fbac93506359fc56cb51d7ce62057cd51215ac",
-    "0xc2922d690e2d682456aa56aee484eef02a73c3b6",
     "0xcb0b0b6dbd7e32c6d2d8d398e3f21a4df969bd4c",
-    "0x665521f62eddb444e48585f59f710476f621ca53",
     "0xfb89b3c1ccb23fcef7f37dcba47fe999e572df64",
-    "0x61c386c6e830d15d85de99f92954ff7add29c033",
     "0xfd55c474260c302e63042b0c5f9a898f3d7b0618",
     "0x5414471d0de677d915e510fe82430a4243b5aa5f",
-    "0x98c1158389b145af0e11c49659906a8940ef6de3",
     "0xcd37a5ad7a46c6ddb27c0ada7f1103d2ef4a01c9",
     "0x8a31e1d4aaf6d62de81a014dad2349fec0c194c2",
-    "0x02f6de6f0272d6a273e0436ec2d072d3f21bc652",
     "0x8771a5cce0959768d709d54b3befd3815d9aca6c",
-    "0xf89c823188cca29fb7e17b4fb3c32a2d425a436f",
-    "0x452fe9b7403f600f736c18b8fb1039d910421594",
   ],
   "Treasury Divestment #2 (Oct 2022) (eth)": [
     "0xbac017957e28f3f969c769bc70155692a530e00b",
@@ -122,25 +109,10 @@ export const CIRCULATING_SUPPLY_EXCLUDED: AddressMapping = {
     "0xa51d17dceaaef4488e5936f40d804c12aae5b0d2",
   ],
   "Contributor Token Allocation (Nov 2021) (eth)": [
-    "0x1532aeea51706b1195303a6711699eebc4c825c7",
-    "0x98b40a1f51623e76842170cb7356c620a4d5abd3",
-    "0x7dd44fdbff62fd1ff998f83adde314d4b8f0ad28",
-    "0x52f733cdf640b0f0c775da40d16a00261dd9f10c",
     "0x44d3bbdc7198266587d1636331b6974445788040",
-    "0xf611d1851dda4c7ac40abe2dd6c12a931a5b3a2a",
-    "0x1ab0860cee529a39cca2535a179b7e108c79f694",
-    "0x9d8c5291508a5eace7bf48222cd2b32bb75e5916",
-    "0x6bcf027decaae13e0f507e8eab1860aa6f3ad85d",
-    "0x7bc3136da3c2a9fb25278d1425885b54434c423a",
-    "0x5967fe60ea096658f5b116c6375356f173c95a32",
-    "0xd32c8fce63c7e940dfaeb6356eb8b5279c6f26c9",
-  ],
-  "Treasure | Smol Treasury (eth)": [
-    "0xe40bcd82e46c28daaf135717d4b2f6966bcb4e3e",
   ],
   "Treasure | Revenue (eth)": ["0x142417ca4604750675250f4aad4e8e429df48b44"],
   "Treasure | Revenue (arb1)": ["0x142417ca4604750675250f4aad4e8e429df48b44"],
-  "Flowdesk Custody (eth)": ["0xB9AF9c653E75D4C8e43C723694572982612d4DD6"],
 
   // "Treasure | DA Staking (treasure)": [
   //   "0x74fe6b821abc46c208d374a384ff7bcde5fc6f69",
@@ -157,6 +129,16 @@ export const CIRCULATING_SUPPLY_EXCLUDED: AddressMapping = {
   // "Treasure | Exchange escrow (treasure)": [
   //   "0x2cd4697a4d7fffdd00946d1cb46318174d25da61",
   // ],
+  "Treasure | Unified Treasury (eth)": [
+    "0x7f4eE116FcA23Dc9fDB3F78DB84b9F56817A15ca",
+  ],
+  "Treasure | Unified Treasury (arb1)": [
+    "0x7f4eE116FcA23Dc9fDB3F78DB84b9F56817A15ca",
+  ],
+  // MAGIC lent to the market maker; not circulating while the loan is open.
+  "Treasure | Market Maker - DWF Labs (arb1)": [
+    "0x40a0e25db10ebaf50300db098a5241ba20d61bbd",
+  ],
 };
 
 export const CIRCULATING_SUPPLY_EXCLUDED_EXTENDED: AddressMapping = {
@@ -167,24 +149,8 @@ export const CIRCULATING_SUPPLY_EXCLUDED_EXTENDED: AddressMapping = {
   "Treasure | Marketplace (arb1)": [
     "0xDb6Ab450178bAbCf0e467c1F3B436050d907E233",
   ],
-  "Treasure | Developer (arb1)": ["0xE8409cd2aBae06871D166E808D75aDdb0537033A"],
   "Treasure | Smol Treasury (arb1)": [
     "0x674295B530A1F69a4Bc217FFFB7E8BcDF9971678",
-  ],
-  "Treasure | Community Grants (arb1)": [
-    "0x1054E9D9091dC55a1738F9c8Fc0c79E59E222804",
-  ],
-  "Treasure | Community Gamification Fund (arb1)": [
-    "0x3Fe5d6AE3470b2De09eD062Ac78444E44Aa0cACe",
-  ],
-  "Treasure | Community Ecosystem Fund (arb1)": [
-    "0x45236EB7C47a68aE63f62F7e38f7C2F864f2Ad14",
-  ],
-  "Treasure | Master of Coin (arb1)": [
-    "0x3563590E19d2B9216E7879D269a04ec67Ed95A87",
-  ],
-  "Bridgeworld | Treasury (arb1)": [
-    "0xf9E197Aa9fa7C3b27A1A1313CaD5851B55F2FD71",
   ],
   "Bridgeworld | Atlas Mine (arb1)": [
     "0xA0A89db1C899c49F98E6326b764BAFcf167fC2CE",

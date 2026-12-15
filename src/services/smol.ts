@@ -6,6 +6,7 @@ import {
 import { getSmolBalanceOf } from "../contracts/smol";
 import { getSmolContractTotalSupply } from "../contracts/smol";
 import { sumArray } from "../utils/array";
+import { dedupeExclusions } from "../utils/exclusions";
 
 // Define types for the service
 interface ExcludedBalance {
@@ -79,10 +80,16 @@ export const getSmolCirculatingSupply =
   async (): Promise<CirculatingSupplyResult> => {
     // For now, we'll use the same excluded addresses as MAGIC
     // In a production environment, this should be updated with SMOL-specific exclusions
-    const excludedList = Object.entries({
-      ...CIRCULATING_SUPPLY_EXCLUDED,
-      ...CIRCULATING_SUPPLY_EXCLUDED_EXTENDED,
-    });
+    // The MAGIC list has per-chain entries such as (eth) and (arb1) for one
+    // wallet. SMOL has no Arbitrum contract, so both resolve to Ethereum and
+    // would subtract the same balance twice without the dedupe.
+    const excludedList = dedupeExclusions(
+      Object.entries({
+        ...CIRCULATING_SUPPLY_EXCLUDED,
+        ...CIRCULATING_SUPPLY_EXCLUDED_EXTENDED,
+      }),
+      getChainFromName
+    );
     const totalSupplyData = await getSmolTotalSupply();
     const totalSupply = totalSupplyData.totalSupply;
 

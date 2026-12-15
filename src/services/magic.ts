@@ -7,6 +7,7 @@ import {
   CONTRACT_MAGIC_WETH_LP,
   CONTRACT_SUSHISWAP_ROUTER,
   CONTRACT_WETH_USDC_LP,
+  MAGIC_CIRCULATING_SUPPLY_EXCLUDED,
   TOTAL_SUPPLY_EXCLUDED,
 } from "../constants";
 import {
@@ -79,6 +80,7 @@ export const getMagicCirculatingSupply =
     const excludedList = Object.entries({
       ...CIRCULATING_SUPPLY_EXCLUDED,
       ...CIRCULATING_SUPPLY_EXCLUDED_EXTENDED,
+      ...MAGIC_CIRCULATING_SUPPLY_EXCLUDED,
     });
     const totalSupplyData = await getMagicTotalSupply();
     const totalSupply = totalSupplyData.totalSupply;
@@ -97,13 +99,10 @@ export const getMagicCirculatingSupply =
       )
     );
 
-    // Locked in ZK Bridge (0xbeD1EB542f9a5aA6419Ff3deb921A372681111f6) after
-    // Treausre chain shutdown.
-    const treasureChainLocked = 1109010.866766269372561859;
-
-    const totalExcluded =
-      excludedBalances.reduce((acc, balances) => acc + sumArray(balances), 0) +
-      treasureChainLocked;
+    const totalExcluded = excludedBalances.reduce(
+      (acc, balances) => acc + sumArray(balances),
+      0
+    );
     return {
       totalSupply,
       totalExcluded,

@@ -2,9 +2,12 @@ import { Connection, clusterApiUrl } from "@solana/web3.js";
 import { Chain, PublicClient, createPublicClient, fallback, http } from "viem";
 import { abstract, arbitrum, mainnet } from "viem/chains";
 
-// Alchemy is the primary RPC. Each chain gets an explicit public fallback list
-// rather than viem's bare http(), which silently resolves to whatever default
-// viem ships for that chain. That default is how the supply endpoints broke:
+// Public RPCs go first because they are free; Alchemy is the last fallback,
+// so its free-tier compute units are spent only when the public endpoints
+// fail. At roughly 1M contract reads a month (Dec 2026), Alchemy-first would
+// run close to the free-tier cap. Every endpoint is listed explicitly rather
+// than relying on viem's bare http(), which silently resolves to whatever
+// default viem ships for that chain. That default is how the supply endpoints broke:
 // thirdweb started returning 401 on an unpaid account, viem fell through to its
 // mainnet default (eth.merkle.io), and that endpoint rate-limited us, so
 // /magic/total-supply and /magic/circulating-supply returned 500 while the CEXs
@@ -20,7 +23,7 @@ const ALCHEMY_SUBDOMAIN: Record<number, string> = {
   [abstract.id]: "abstract-mainnet",
 };
 
-const PUBLIC_FALLBACKS: Record<number, string[]> = {
+const PUBLIC_RPCS: Record<number, string[]> = {
   [mainnet.id]: ["https://eth.drpc.org", "https://ethereum-rpc.publicnode.com"],
   [arbitrum.id]: [
     "https://arb1.arbitrum.io/rpc",
@@ -34,15 +37,21 @@ const PUBLIC_FALLBACKS: Record<number, string[]> = {
 // is 4.5s worst case, leaving room to return an error rather than be killed.
 const TIMEOUT_MS = 1_500;
 
-const transportFor = (chainId: number) => {
-  const urls: string[] = [];
+// Endpoint order for one chain: public RPCs first, Alchemy last. An empty or
+// missing key leaves Alchemy out rather than building a malformed URL.
+export const rpcUrlsFor = (chainId: number, alchemyApiKey?: string) => {
+  const urls = [...(PUBLIC_RPCS[chainId] ?? [])];
 
   const subdomain = ALCHEMY_SUBDOMAIN[chainId];
-  if (ALCHEMY_API_KEY && subdomain) {
-    urls.push(`https://${subdomain}.g.alchemy.com/v2/${ALCHEMY_API_KEY}`);
+  if (alchemyApiKey && subdomain) {
+    urls.push(`https://${subdomain}.g.alchemy.com/v2/${alchemyApiKey}`);
   }
 
-  urls.push(...(PUBLIC_FALLBACKS[chainId] ?? []));
+  return urls;
+};
+
+const transportFor = (chainId: number) => {
+  const urls = rpcUrlsFor(chainId, ALCHEMY_API_KEY);
 
   if (urls.length === 0) {
     throw new Error(`No RPC endpoint configured for chain ${chainId}`);

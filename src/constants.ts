@@ -214,3 +214,17 @@ export const BRIDGEWORLD_LEGION_CONTRACTS: string[] = [
   "0x447c73f3ee46050d618fd956c1641274860b6c74", // Corruption Crypts
   "0x26fa96b3c9d77d42a1b810589798b3d9e56d681d", // Corruption Crypts Legion Handler
 ];
+
+// MAGIC-only exclusions. SMOL reuses the lists above, so anything that must not
+// apply to SMOL goes here. The zkSync vault also holds 250,003 SMOL, but that
+// SMOL backs Abstract (chain 2741), which is live, so it is circulating.
+export const MAGIC_CIRCULATING_SUPPLY_EXCLUDED: AddressMapping = {
+  // Every MAGIC bridged to Treasure Chain is held by the zkSync L1 Native Token
+  // Vault on Ethereum. The chain is shut down and nothing has left since
+  // 2025-07-15, so the whole balance is stranded. Read live; replaces the
+  // hardcoded 1,109,010.87 used before Dec 2026. The vault also holds about
+  // 18 MAGIC for other zkSync chains, which is immaterial.
+  "Treasure Chain | zkSync bridge vault, locked (eth)": [
+    "0xbeD1EB542f9a5aA6419Ff3deb921A372681111f6",
+  ],
+};

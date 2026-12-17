@@ -3,6 +3,12 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+    # Docs-only changes do not need a deploy. workflow_dispatch still deploys
+    # on demand.
+    paths-ignore:
+      - "**.md"
+      - ".env.example"
+      - ".github/workflows/test.yaml"
 jobs:
   deploy:
     name: Deploy
